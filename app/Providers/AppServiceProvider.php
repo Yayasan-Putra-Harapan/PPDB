@@ -6,6 +6,7 @@ use App\Contracts\MdmServiceInterface;
 use App\Services\Mdm\ApiMdmService;
 use App\Services\Mdm\MdmClient;
 use App\Services\Mdm\MockMdmService;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -42,6 +43,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        if (str_starts_with((string) config('app.url'), 'https://')) {
+            URL::forceScheme('https');
+        }
     }
 }
